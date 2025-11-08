@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.Fedel.LowerBodyMusclesMotions"
+    android:installLocation="auto"
+    android:versionCode="1"
+    android:versionName="1.0">
+
+	<!-- Target SDK for Quest 3 (Android 12 / API 32+) -->
+	<uses-sdk
+        android:minSdkVersion="32"
+        android:targetSdkVersion="36" />
+
+	<!-- Supported screen configurations -->
+	<supports-screens
+        android:anyDensity="true"
+        android:largeScreens="true"
+        android:normalScreens="true"
+        android:smallScreens="true"
+        android:xlargeScreens="true" />
+
+	<!-- Base permissions -->
+	<uses-permission android:name="android.permission.INTERNET" />
+	<uses-permission android:name="android.permission.CAMERA" />
+
+	<!-- Mixed Reality & Oculus / Meta XR permissions -->
+	<uses-permission android:name="com.oculus.permission.HAND_TRACKING" />
+	<uses-permission android:name="com.oculus.permission.EYE_TRACKING" />
+	<uses-permission android:name="com.oculus.permission.PASSTHROUGH" />
+	<uses-permission android:name="com.oculus.permission.USE_ANCHOR_API" />
+	<uses-permission android:name="com.oculus.permission.USE_SCENE" />
+	<uses-permission android:name="com.oculus.permission.BOUNDARY_VISIBILITY" />
+
+	<!-- OpenXR permissions -->
+	<uses-permission android:name="org.khronos.openxr.permission.OPENXR" />
+	<uses-permission android:name="org.khronos.openxr.permission.OPENXR_SYSTEM" />
+
+	<!-- Optional custom permission (Unity auto-generates these) -->
+	<permission
+        android:name="com.Fedel.LowerBodyMusclesMotions.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:protectionLevel="signature" />
+	<uses-permission android:name="com.Fedel.LowerBodyMusclesMotions.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+
+	<!-- Supported hardware features -->
+	<uses-feature android:name="android.hardware.vr.headtracking" android:required="true" android:version="1" />
+	<uses-feature android:name="oculus.software.handtracking" android:required="false" />
+	<uses-feature android:name="oculus.software.passthrough" android:required="false" />
+	<uses-feature android:name="oculus.software.eye_tracking" android:required="false" />
+	<uses-feature android:name="android.hardware.vulkan.version" android:required="true" />
+	<uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+	<uses-feature android:name="android.hardware.touchscreen.multitouch" android:required="false" />
+	<uses-feature android:name="android.hardware.touchscreen.multitouch.distinct" android:required="false" />
+
+	<!-- Queries for OpenXR communication -->
+	<queries>
+		<!-- Talk to the OpenXR broker -->
+		<provider android:authorities="org.khronos.openxr.runtime_broker;org.khronos.openxr.system_runtime_broker" />
+
+		<!-- Allow runtime and layers communication -->
+		<intent>
+			<action android:name="org.khronos.openxr.OpenXRRuntimeService" />
+		</intent>
+		<intent>
+			<action android:name="org.khronos.openxr.OpenXRApiLayerService" />
+		</intent>
+	</queries>
+
+	<application
+        android:appCategory="game"
+        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+        android:enableOnBackInvokedCallback="false"
+        android:extractNativeLibs="true"
+        android:icon="@mipmap/app_icon"
+        android:label="@string/app_name">
+
+		<!-- Unity engine setup metadata -->
+		<meta-data android:name="unity.splash-mode" android:value="0" />
+		<meta-data android:name="unity.splash-enable" android:value="True" />
+		<meta-data android:name="unity.launch-fullscreen" android:value="True" />
+		<meta-data android:name="unity.render-outside-safearea" android:value="True" />
+		<meta-data android:name="notch.config" android:value="portrait|landscape" />
+		<meta-data android:name="unity.auto-report-fully-drawn" android:value="true" />
+		<meta-data android:name="unity.strip-engine-code" android:value="true" />
+		<meta-data android:name="unity.auto-set-game-state" android:value="true" />
+
+		<!-- Unity main activity -->
+		<activity
+            android:name="com.unity3d.player.UnityPlayerGameActivity"
+            android:configChanges="mcc|mnc|locale|touchscreen|keyboard|keyboardHidden|navigation|orientation|screenLayout|uiMode|screenSize|smallestScreenSize|fontScale|layoutDirection|density"
+            android:enabled="true"
+            android:exported="true"
+            android:hardwareAccelerated="false"
+            android:launchMode="singleTask"
+            android:resizeableActivity="true"
+            android:screenOrientation="fullUser"
+            android:theme="@style/BaseUnityGameActivityTheme">
+
+			<intent-filter>
+				<action android:name="android.intent.action.MAIN" />
+				<category android:name="android.intent.category.LAUNCHER" />
+				<category android:name="com.oculus.intent.category.VR" />
+			</intent-filter>
+
+			<meta-data android:name="unityplayer.UnityActivity" android:value="true" />
+			<meta-data android:name="android.app.lib_name" android:value="game" />
+			<meta-data android:name="WindowManagerPreference:FreeformWindowSize" android:value="@string/FreeformWindowSize_maximize" />
+			<meta-data android:name="WindowManagerPreference:FreeformWindowOrientation" android:value="@string/FreeformWindowOrientation_landscape" />
+			<meta-data android:name="notch_support" android:value="true" />
+			<meta-data android:name="com.oculus.vr.focusaware" android:value="true" />
+		</activity>
+
+		<!-- Supported Quest devices -->
+		<meta-data
+		 android:name="com.oculus.supportedDevices"
+		 android:value="quest|quest2|questpro|quest3|cambria|eureka|quest3s"
+		 tools:replace="android:value" />
+
+		<!-- AndroidX initialization -->
+		<provider
+            android:name="androidx.startup.InitializationProvider"
+            android:authorities="com.Fedel.LowerBodyMusclesMotions.androidx-startup"
+            android:exported="false">
+			<meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup" />
+			<meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup" />
+		</provider>
+	</application>
+
+</manifest>
